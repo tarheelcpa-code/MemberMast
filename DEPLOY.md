@@ -1,4 +1,4 @@
-# Deploying ClubRoster: Neon + Clerk + Hostinger
+# Deploying MemberMast: Neon + Clerk + Hostinger
 
 Plan on about 30–45 minutes the first time. You will create three accounts, copy five values between
 them, and deploy.
@@ -7,7 +7,7 @@ them, and deploy.
 
 ## 1. Neon (database)
 
-1. Sign up at **neon.tech** and create a project, e.g. `clubroster`. Pick the region closest to your
+1. Sign up at **neon.tech** and create a project, e.g. `membermast`. Pick the region closest to your
    Hostinger server (for example, US East).
 2. On the project dashboard, click **Connect** and copy the connection string. It looks like
    `postgresql://neondb_owner:...@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require`.
@@ -63,7 +63,7 @@ the time of writing). Basic shared PHP hosting cannot run this app.
    | `CLERK_SECRET_KEY` | from Clerk |
    | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` |
    | `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-up` |
-   | `NEXT_PUBLIC_APP_NAME` | e.g. `ClubRoster` (your product name) |
+   | `NEXT_PUBLIC_APP_NAME` | e.g. `MemberMast` (your product name) |
 
 5. Click **Deploy**. When the build finishes, open the temporary URL Hostinger gives you.
 

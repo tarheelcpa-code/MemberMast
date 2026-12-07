@@ -1,4 +1,4 @@
-# ClubRoster — membership management for clubs & nonprofits
+# MemberMast — membership management for clubs & nonprofits
 
 A multi-organization (multi-tenant) web app for running a membership club: roster, dues and renewals,
 events and attendance, and a self-service member portal. You can sell it to many organizations.

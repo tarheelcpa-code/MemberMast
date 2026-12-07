@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "ClubRoster";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "MemberMast";
 
 const features = [
   ["Member directory", "Contact details, membership type, join and paid-through dates, notes and your own custom fields."],

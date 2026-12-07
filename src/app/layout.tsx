@@ -6,7 +6,7 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "ClubRoster";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "MemberMast";
 
 export const metadata: Metadata = {
   title: { default: appName, template: `%s · ${appName}` },
