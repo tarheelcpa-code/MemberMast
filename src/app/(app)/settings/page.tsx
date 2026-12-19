@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { db, membershipTypes } from "@/db";
+import { MAX_CUSTOM_FIELDS } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
 import { centsToInput, formatMoney } from "@/lib/format";
 import {
@@ -50,7 +51,10 @@ export default async function SettingsPage() {
 
         <Card title="Custom member fields">
           <p className="mb-3 text-sm text-slate-600">
-            Track anything extra about members — e.g. boat name, fishing license number, or volunteer interests.
+            Track anything extra about members — e.g. boat name, fishing license number, or volunteer interests.{" "}
+            <span className="text-slate-500">
+              Using {org.settings.customFields.length} of {MAX_CUSTOM_FIELDS}.
+            </span>
           </p>
           {org.settings.customFields.length > 0 && (
             <ul className="mb-4 divide-y divide-slate-100 rounded-lg border border-slate-200">
@@ -71,6 +75,11 @@ export default async function SettingsPage() {
               ))}
             </ul>
           )}
+          {org.settings.customFields.length >= MAX_CUSTOM_FIELDS ? (
+            <p className="text-sm text-slate-600">
+              You&apos;ve reached the limit of {MAX_CUSTOM_FIELDS} custom fields. Remove one to add another.
+            </p>
+          ) : (
           <ActionForm action={addCustomField} resetOnSuccess className="flex flex-wrap items-end gap-2">
             <Field label="Label" name="label" required className="min-w-40 flex-1" />
             <div>
@@ -84,6 +93,7 @@ export default async function SettingsPage() {
             </div>
             <SubmitButton className="btn-secondary">Add field</SubmitButton>
           </ActionForm>
+          )}
         </Card>
 
         <Card title="Membership types & dues" className="lg:col-span-2">

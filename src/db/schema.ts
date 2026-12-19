@@ -20,6 +20,9 @@ import {
 export type CustomFieldType = "text" | "number" | "date" | "checkbox";
 export type CustomFieldDef = { key: string; label: string; type: CustomFieldType };
 
+/** Most custom member fields one organization may define. */
+export const MAX_CUSTOM_FIELDS = 20;
+
 export type OrgSettings = {
   customFields: CustomFieldDef[];
   /** Days before expiration that a member shows as "expiring soon". */

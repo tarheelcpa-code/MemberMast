@@ -7,7 +7,7 @@ import { assertAdmin, logActivity } from "@/lib/auth";
 import type { ActionState } from "@/lib/action-state";
 import { bool, errorMessage, isEmail, isUuid, str } from "@/lib/form";
 import { parseMoneyToCents } from "@/lib/format";
-import type { CustomFieldType } from "@/db/schema";
+import { MAX_CUSTOM_FIELDS, type CustomFieldType } from "@/db/schema";
 
 export async function updateOrganization(_prev: ActionState, fd: FormData): Promise<ActionState> {
   try {
@@ -110,7 +110,9 @@ export async function addCustomField(_prev: ActionState, fd: FormData): Promise<
     if (!FIELD_TYPES.includes(type)) return { error: "Invalid field type." };
 
     const fields = ctx.org.settings.customFields;
-    if (fields.length >= 25) return { error: "You can have up to 25 custom fields." };
+    if (fields.length >= MAX_CUSTOM_FIELDS) {
+      return { error: `You can have up to ${MAX_CUSTOM_FIELDS} custom fields. Remove one to add another.` };
+    }
     const base = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "field";
     let key = base;
     for (let i = 2; fields.some((f) => f.key === key); i++) key = `${base}_${i}`;
