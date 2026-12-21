@@ -6,6 +6,7 @@ import { standingSql } from "@/lib/queries";
 import { memberWhere, standingFilters } from "@/lib/member-filters";
 import { formatDate } from "@/lib/dates";
 import { fullName } from "@/lib/format";
+import { formatPhone } from "@/lib/phone";
 import { Card, EmptyState, PageHeader, StandingBadge } from "@/components/ui";
 import { CopyButton } from "@/components/copy-button";
 
@@ -140,7 +141,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
                   </td>
                   <td className="text-slate-600">
                     {m.email && <div>{m.email}</div>}
-                    {m.phone && <div className="text-xs text-slate-500">{m.phone}</div>}
+                    {m.phone && <div className="text-xs text-slate-500">{formatPhone(m.phone)}</div>}
                   </td>
                   <td className="text-slate-600">{m.typeName ?? "—"}</td>
                   <td className="tabular-nums">{formatDate(m.expiresOn)}</td>

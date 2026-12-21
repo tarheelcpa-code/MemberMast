@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Member, MembershipType, OrgSettings } from "@/db/schema";
 import type { ActionState } from "@/lib/action-state";
 import { ActionForm, SubmitButton } from "./action-form";
+import { PhoneField } from "./phone-field";
 import { Card, Field } from "./ui";
 
 type Props = {
@@ -28,7 +29,7 @@ export function MemberForm({ action, member, types, settings, cancelHref, submit
             defaultValue={m?.email ?? ""}
             hint="Used for the member portal login and renewal emails."
           />
-          <Field label="Phone" name="phone" type="tel" defaultValue={m?.phone ?? ""} />
+          <PhoneField label="Phone" name="phone" defaultValue={m?.phone} />
           <Field label="Address" name="address1" defaultValue={m?.address1 ?? ""} className="sm:col-span-2" />
           <Field label="Address line 2" name="address2" defaultValue={m?.address2 ?? ""} className="sm:col-span-2" />
           <Field label="City" name="city" defaultValue={m?.city ?? ""} />
@@ -104,7 +105,7 @@ export function MemberForm({ action, member, types, settings, cancelHref, submit
       <Card title="Emergency contact & notes">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Emergency contact name" name="emergencyContactName" defaultValue={m?.emergencyContactName ?? ""} />
-          <Field label="Emergency contact phone" name="emergencyContactPhone" type="tel" defaultValue={m?.emergencyContactPhone ?? ""} />
+          <PhoneField label="Emergency contact phone" name="emergencyContactPhone" defaultValue={m?.emergencyContactPhone} />
           <div className="sm:col-span-2">
             <label htmlFor="notes" className="label">Notes (admins only)</label>
             <textarea id="notes" name="notes" rows={3} className="input" defaultValue={m?.notes ?? ""} />

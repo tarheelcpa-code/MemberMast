@@ -24,6 +24,8 @@ export function memberWhere(orgId: string, renewalWindowDays: number, p: MemberF
 
   const q = p.q?.trim();
   if (q) {
+    // Phone numbers match on digits, so "919-555" finds "(919) 555-0142".
+    const digits = /[^\d\s().+-]/.test(q) ? "" : q.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
     const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
     conds.push(
       or(
@@ -31,6 +33,7 @@ export function memberWhere(orgId: string, renewalWindowDays: number, p: MemberF
         ilike(members.lastName, like),
         ilike(members.email, like),
         ilike(members.phone, like),
+        digits.length >= 3 ? sql`regexp_replace(${members.phone}, '[^0-9]', '', 'g') like ${`%${digits}%`}` : undefined,
         ilike(members.city, like),
         sql`(${members.firstName} || ' ' || ${members.lastName}) ilike ${like}`,
       ),

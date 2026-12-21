@@ -7,6 +7,7 @@ import { formatMoney, fullName } from "@/lib/format";
 import { memberStanding } from "@/lib/membership";
 import { updateOwnContact } from "@/actions/portal";
 import { ActionForm, SubmitButton } from "@/components/action-form";
+import { PhoneField } from "@/components/phone-field";
 import { Card, DefinitionList, EmptyState, Field, PageHeader, StandingBadge } from "@/components/ui";
 
 export const metadata = { title: "My membership" };
@@ -89,7 +90,7 @@ export default async function MyMembershipPage() {
 
           <Card title="Update my contact details">
             <ActionForm action={updateOwnContact} className="grid gap-4 sm:grid-cols-2">
-              <Field label="Phone" name="phone" type="tel" defaultValue={me.phone ?? ""} />
+              <PhoneField label="Phone" name="phone" defaultValue={me.phone} />
               <div className="hidden sm:block" />
               <Field label="Address" name="address1" defaultValue={me.address1 ?? ""} className="sm:col-span-2" />
               <Field label="Address line 2" name="address2" defaultValue={me.address2 ?? ""} className="sm:col-span-2" />
@@ -99,7 +100,7 @@ export default async function MyMembershipPage() {
                 <Field label="ZIP" name="postalCode" defaultValue={me.postalCode ?? ""} />
               </div>
               <Field label="Emergency contact" name="emergencyContactName" defaultValue={me.emergencyContactName ?? ""} />
-              <Field label="Emergency phone" name="emergencyContactPhone" type="tel" defaultValue={me.emergencyContactPhone ?? ""} />
+              <PhoneField label="Emergency phone" name="emergencyContactPhone" defaultValue={me.emergencyContactPhone} />
               <div className="sm:col-span-2">
                 <SubmitButton>Save my details</SubmitButton>
               </div>

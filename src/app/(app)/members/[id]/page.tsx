@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { isUuid } from "@/lib/form";
 import { formatDate } from "@/lib/dates";
 import { formatMoney, fullName } from "@/lib/format";
+import { formatPhone } from "@/lib/phone";
 import { memberStanding } from "@/lib/membership";
 import { deleteMember, unlinkMemberLogin } from "@/actions/members";
 import { deletePayment } from "@/actions/payments";
@@ -80,12 +81,12 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
             <DefinitionList
               items={[
                 ["Email", member.email && <a className="link" href={`mailto:${member.email}`}>{member.email}</a>],
-                ["Phone", member.phone && <a className="link" href={`tel:${member.phone}`}>{member.phone}</a>],
+                ["Phone", member.phone && <a className="link" href={`tel:${member.phone}`}>{formatPhone(member.phone)}</a>],
                 ["Address", address && <span className="whitespace-pre-line">{address}</span>],
                 ["Birth date", member.birthDate && formatDate(member.birthDate)],
                 ["Member since", formatDate(member.joinedOn)],
                 ["Paid through", member.expiresOn ? formatDate(member.expiresOn) : type && !type.durationMonths ? "Never expires" : "—"],
-                ["Emergency contact", [member.emergencyContactName, member.emergencyContactPhone].filter(Boolean).join(" · ")],
+                ["Emergency contact", [member.emergencyContactName, formatPhone(member.emergencyContactPhone)].filter(Boolean).join(" · ")],
                 ...org.settings.customFields.map((f): [string, React.ReactNode] => [f.label, member.customFields?.[f.key]]),
               ]}
             />

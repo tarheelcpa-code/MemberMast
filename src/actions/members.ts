@@ -9,6 +9,7 @@ import type { ActionState } from "@/lib/action-state";
 import { str, isEmail, errorMessage, isUuid } from "@/lib/form";
 import { isValidISODate, parseLooseDate, todayISO } from "@/lib/dates";
 import { parseCSV } from "@/lib/csv";
+import { formatPhone } from "@/lib/phone";
 import type { OrgSettings } from "@/db/schema";
 
 const STATUSES = ["pending", "active", "inactive"] as const;
@@ -51,7 +52,7 @@ function readMemberForm(fd: FormData, settings: OrgSettings) {
     firstName,
     lastName,
     email,
-    phone: str(fd, "phone"),
+    phone: formatPhone(str(fd, "phone")),
     address1: str(fd, "address1"),
     address2: str(fd, "address2"),
     city: str(fd, "city"),
@@ -61,7 +62,7 @@ function readMemberForm(fd: FormData, settings: OrgSettings) {
     status,
     ...dates,
     emergencyContactName: str(fd, "emergencyContactName"),
-    emergencyContactPhone: str(fd, "emergencyContactPhone"),
+    emergencyContactPhone: formatPhone(str(fd, "emergencyContactPhone")),
     notes: str(fd, "notes"),
     customFields,
   };
@@ -247,7 +248,7 @@ export async function importMembers(_prev: ActionState, fd: FormData): Promise<A
         firstName,
         lastName: lastName || "",
         email: validEmail,
-        phone: get("phone") || null,
+        phone: formatPhone(get("phone")),
         address1: get("address1") || null,
         address2: get("address2") || null,
         city: get("city") || null,
@@ -259,7 +260,7 @@ export async function importMembers(_prev: ActionState, fd: FormData): Promise<A
         joinedOn: parseLooseDate(get("joinedOn")),
         expiresOn: parseLooseDate(get("expiresOn")),
         emergencyContactName: get("emergencyContactName") || null,
-        emergencyContactPhone: get("emergencyContactPhone") || null,
+        emergencyContactPhone: formatPhone(get("emergencyContactPhone")),
         notes: get("notes") || null,
         customFields,
       });
